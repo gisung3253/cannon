@@ -6,23 +6,49 @@ html, body, #root {
   overflow: hidden;
 }
 
-@keyframes explode {
-  from { transform: scale(0.3); opacity: 1; }
-  to { transform: scale(3); opacity: 0; }
+@supports (orientation: landscape) {
+  @media (orientation: portrait) {
+    html, body {
+      width: 100vh;
+      height: 100vw;
+    }
+  }
 }
 
-/* 리치한 셔플 모션: 살짝 올라갔다가 좌우로 스윙 후 복귀 */
+@keyframes explode {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
 @keyframes shuffleIn {
-  0%   { transform: translateY(0) scale(0.95) rotate(0deg); filter: blur(0px); }
-  20%  { transform: translateY(-20px) scale(0.9) rotate(-6deg); filter: blur(0.2px); }
-  50%  { transform: translateX(-160px) translateY(10px) scale(0.8) rotate(14deg); filter: blur(0.4px); }
-  70%  { transform: translateX(40px) translateY(-6px) scale(0.95) rotate(-8deg); filter: blur(0.2px); }
-  100% { transform: translateX(0) translateY(0) scale(1) rotate(0deg); filter: blur(0px); }
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(-200px) scale(0.7) rotate(20deg);
+  }
+  100% {
+    transform: translateX(0) scale(1) rotate(0);
+  }
 }
 
 @keyframes hitShake {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  50% { transform: translateX(8px); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
